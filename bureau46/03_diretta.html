@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>TG46 — DIRETTA</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; cursor:default; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#0c0f13;
+    font-family:'Segoe UI', Arial, sans-serif; color:#e6e9ee; }
+  .browserbar { height:42px; background:#1b2129; display:flex; align-items:center;
+    gap:10px; padding:0 14px; border-bottom:1px solid #262e39; }
+  .dot3 { display:flex; gap:6px; }
+  .dot3 i { width:11px; height:11px; border-radius:50%; display:block; }
+  .urlbox { flex:1; background:#0d1116; border:1px solid #2a3441; border-radius:20px;
+    padding:7px 16px; font-size:13.5px; color:#9fb0c3; }
+  .layout { display:flex; height:calc(100% - 42px); }
+  /* PLAYER */
+  .player-col { flex:1; display:flex; flex-direction:column; padding:18px; gap:12px; }
+  .player { flex:1; position:relative; background:#000; border-radius:10px; overflow:hidden; }
+  .noise { position:absolute; inset:0; opacity:.9;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 2px, transparent 2px 5px),
+      linear-gradient(180deg,#111 0%, #1a1a1a 50%, #0c0c0c 100%);
+    animation: jitter .12s steps(2) infinite; }
+  @keyframes jitter {
+    0% { transform:translate(0,0); } 25% { transform:translate(-6px,2px); }
+    50% { transform:translate(4px,-3px); } 75% { transform:translate(-2px,4px); }
+    100% { transform:translate(3px,-1px); } }
+  .scanline { position:absolute; left:0; right:0; height:90px;
+    background:linear-gradient(180deg, transparent, rgba(255,255,255,.10), transparent);
+    animation: scan 3.2s linear infinite; }
+  @keyframes scan { from { top:-90px; } to { top:100%; } }
+  .glitch-title { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    font-size:5.2vw; font-weight:900; letter-spacing:.4vw; color:#ff2233;
+    text-shadow: 3px 0 #00e5ff, -3px 0 #ff00aa; white-space:nowrap;
+    animation: glitchpos .35s steps(2) infinite; }
+  @keyframes glitchpos {
+    0% { transform:translate(-50%,-50%) skewX(0deg); }
+    30% { transform:translate(-49%,-52%) skewX(4deg); }
+    60% { transform:translate(-51%,-49%) skewX(-3deg); }
+    100% { transform:translate(-50%,-50%) skewX(0deg); } }
+  .sub-title { position:absolute; top:62%; left:50%; transform:translateX(-50%);
+    font-size:1.4vw; letter-spacing:.5vw; color:#ffffffcc; animation:blink 1s steps(1) infinite; }
+  .live-badge { position:absolute; top:16px; left:16px; background:#ff2233; color:#fff;
+    font-weight:800; font-size:14px; padding:4px 12px; border-radius:5px;
+    display:flex; align-items:center; gap:8px; }
+  .live-badge i { width:9px; height:9px; background:#fff; border-radius:50%;
+    animation:blink .7s steps(1) infinite; display:block; }
+  @keyframes blink { 50% { opacity:.15; } }
+  .rec { position:absolute; top:16px; right:16px; color:#ff5555; font-size:13px;
+    font-family:monospace; animation:blink 1.2s steps(1) infinite; }
+  .infobar { display:flex; justify-content:space-between; align-items:center; }
+  .titolo-video { font-size:19px; font-weight:700; }
+  .titolo-video .warn { color:#ff6b6b; }
+  .viewers { font-size:14.5px; color:#9fb0c3; }
+  .viewers b { color:#ff6b6b; font-variant-numeric:tabular-nums; }
+  /* CHAT */
+  .chat { width:330px; background:#12161c; border-left:1px solid #262e39;
+    display:flex; flex-direction:column; }
+  .chat-head { padding:12px 16px; border-bottom:1px solid #262e39; font-size:14px;
+    font-weight:700; color:#bdc7d3; display:flex; justify-content:space-between; }
+  .chat-msgs { flex:1; overflow:hidden; padding:10px 14px; display:flex;
+    flex-direction:column; justify-content:flex-end; gap:7px; }
+  .msg { font-size:13.5px; line-height:1.45; animation:fadein .25s ease-out; }
+  @keyframes fadein { from { opacity:0; transform:translateY(6px);} }
+  .msg .nick { font-weight:700; margin-right:6px; }
+  .chat-input { margin:10px; padding:9px 14px; background:#0d1116;
+    border:1px solid #2a3441; border-radius:8px; font-size:13px; color:#5d6b7c; }
+  .hintR { position:fixed; left:12px; bottom:8px; font-size:11px; color:#31435f; z-index:9; }
+</style>
+</head>
+<body>
+  <div class="browserbar">
+    <div class="dot3"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+    <div class="urlbox">🔒 <b style="color:#e6e9ee">streaming.tg46.it</b>/diretta — ⚠ trasmissione non autorizzata</div>
+  </div>
+  <div class="layout">
+    <div class="player-col">
+      <div class="player">
+        <div class="noise"></div>
+        <div class="scanline"></div>
+        <div class="glitch-title">SEGNALE INTERCETTATO</div>
+        <div class="sub-title">TRASMISSIONE NON AUTORIZZATA IN CORSO</div>
+        <div class="live-badge"><i></i> LIVE</div>
+        <div class="rec">● REC 00:46:12</div>
+      </div>
+      <div class="infobar">
+        <div class="titolo-video"><span class="warn">⚠</span> TG46 — Il canale è stato compromesso</div>
+        <div class="viewers">👁 <b id="viewers">4.607</b> spettatori</div>
+      </div>
+    </div>
+    <div class="chat">
+      <div class="chat-head"><span>CHAT IN DIRETTA</span><span style="color:#ff6b6b">● 46 msg/s</span></div>
+      <div class="chat-msgs" id="chat"></div>
+      <div class="chat-input">La chat è troppo veloce per scrivere…</div>
+    </div>
+  </div>
+  <div class="hintR">R = riparti</div>
+
+<script>
+  // Contatore spettatori che sale
+  let v = 4607;
+  const vEl = document.getElementById('viewers');
+  setInterval(() => {
+    v += Math.floor(Math.random()*40) + 5;
+    vEl.textContent = v.toLocaleString('it-IT');
+  }, 800);
+
+  // Chat impazzita
+  const COLORI = ['#8ab4f8','#66bb6a','#ffca28','#ff8a65','#ba68c8','#4dd0e1','#f06292'];
+  const MSGS = [
+    ['GinoTV','ma che sta succedendo??'],
+    ['lella_46','CHI È QUELLO MASCHERATO'],
+    ['marcopolo','sto registrando tutto'],
+    ['nonna_pina','ho paura, chiamo mio nipote'],
+    ['tvfan2026','il TG46 è stato HACKERATO'],
+    ['pierino','ragazzi è tutto vero?!'],
+    ['sara.ç','ha detto che cancella i ricordi a mezzanotte 😱'],
+    ['ilTecnico','la cifratura è di livello militare, roba seria'],
+    ['gattoNero','io lo conosco quel canale, guardo sempre l’edizione speciale'],
+    ['anonimo46','CHRONOS? chi si chiama così'],
+    ['mimmo','qualcuno chiami il Bureau 46!!'],
+    ['giulia__','mia mamma stava guardando proprio questo canale'],
+    ['xX_Dario_Xx','segnale che rimbalza su 6 ripetitori, impossibile tracciarlo'],
+    ['spettatore1','NON SPEGNETE, VOGLIO VEDERE COME FINISCE'],
+    ['tv_esperto','mai visto un attacco così in 30 anni di TV'],
+    ['luna','i ricordi no vi prego 😭'],
+  ];
+  const chat = document.getElementById('chat');
+  let mi = 0;
+  function addMsg() {
+    const [nick, testo] = MSGS[mi % MSGS.length]; mi++;
+    const div = document.createElement('div');
+    div.className = 'msg';
+    const colore = COLORI[nick.length % COLORI.length];
+    div.innerHTML = '<span class="nick" style="color:'+colore+'">'+nick+':</span>'+testo;
+    chat.appendChild(div);
+    while (chat.children.length > 18) chat.removeChild(chat.firstChild);
+    setTimeout(addMsg, 350 + Math.random()*900);
+  }
+  addMsg();
+
+  // Timer REC che avanza
+  let rs = 46*60 + 12;
+  setInterval(() => {
+    rs++;
+    const h = String(Math.floor(rs/3600)).padStart(2,'0');
+    const m = String(Math.floor(rs%3600/60)).padStart(2,'0');
+    const s = String(rs%60).padStart(2,'0');
+    document.querySelector('.rec').textContent = '● REC '+h+':'+m+':'+s;
+  }, 1000);
+
+  // Dentro il browser unico (browser46): nascondi la barra doppia
+  if (window.self !== window.top) {
+    document.querySelector('.browserbar').style.display = 'none';
+    document.querySelector('.layout').style.height = '100%';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() === 'r') location.reload();
+  });
+</script>
+</body>
+</html>

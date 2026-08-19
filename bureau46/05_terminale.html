@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>BUREAU46 — TERMINALE OPERATIVO</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; cursor:default; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#020703; }
+  body { font-family:'Consolas','Courier New',monospace; color:#2eff7b;
+    padding:28px 34px; font-size:17px; line-height:1.65;
+    text-shadow:0 0 6px rgba(46,255,123,.45); }
+  .crt { position:fixed; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, transparent 2px 4px); }
+  #out b { color:#aefucc; }
+  #out .dim { color:#1a9e4e; }
+  .warn { color:#ffd24d; text-shadow:0 0 6px rgba(255,210,77,.5); }
+  .err  { color:#ff4d5e; text-shadow:0 0 8px rgba(255,77,94,.6); }
+  .okk  { color:#7bffb0; font-weight:bold; }
+  .caret { display:inline-block; width:10px; height:19px; background:#2eff7b;
+    vertical-align:text-bottom; animation:b .7s steps(1) infinite; }
+  @keyframes b { 50% { opacity:0; } }
+  .finale { margin-top:18px; border:2px solid #ff4d5e; padding:16px 22px;
+    display:inline-block; color:#ff4d5e; font-size:21px; font-weight:bold;
+    animation:pulse 1.2s ease-in-out infinite; text-shadow:0 0 10px rgba(255,77,94,.8); }
+  @keyframes pulse { 0%,100% { box-shadow:0 0 8px rgba(255,77,94,.3); }
+    50% { box-shadow:0 0 34px rgba(255,77,94,.9); } }
+  .hintR { position:fixed; right:14px; bottom:10px; font-size:11px; color:#0d5a2c; }
+</style>
+</head>
+<body>
+  <div id="out"></div><span class="caret" id="caret"></span>
+  <div class="crt"></div>
+  <div class="hintR">R = riparti</div>
+<script>
+  // Sequenza del terminale: [testo, ritardo dopo la riga in ms, classe css]
+  const RIGHE = [
+    ['BUREAU46-OS v4.6 — TERMINALE OPERATIVO RISERVATO', 400],
+    ['Agente: FALCO · Autorizzazione: LIV.9 ★★★', 700],
+    ['', 300],
+    ['> avvia tracciamento --target CHRONOS --modo aggressivo', 900],
+    ['Inizializzazione modulo di triangolazione............ <span class="okk">OK</span>', 350],
+    ['Connessione ripetitori di zona [6/6]................. <span class="okk">OK</span>', 350],
+    ['Aggancio firma del segnale pirata.................... <span class="okk">OK</span>', 600],
+    ['', 200],
+    ['Analisi rimbalzi in corso:', 300],
+    ['  TORRE-01 → TORRE-04 ......... rimbalzo neutralizzato', 420],
+    ['  TORRE-04 → TORRE-09 ......... rimbalzo neutralizzato', 420],
+    ['  TORRE-09 → TORRE-12 ......... rimbalzo neutralizzato', 420],
+    ['  TORRE-12 → TORRE-02 ......... rimbalzo neutralizzato', 420],
+    ['  TORRE-02 → <span class="warn">MASCHERAMENTO ATTIVO</span> .... decifro...', 900],
+    ['', 200],
+    ['Decifratura [██░░░░░░░░] 18%', 500, 'p'],
+    ['Decifratura [████░░░░░░] 39%', 500, 'p'],
+    ['Decifratura [██████░░░░] 61%', 500, 'p'],
+    ['Decifratura [████████░░] 84%', 700, 'p'],
+    ['Decifratura [██████████] 100% — <span class="okk">COMPLETATA</span>', 800, 'p'],
+    ['', 300],
+    ['<span class="warn">⚠ ERRORE DEL SOGGETTO RILEVATO: ultimo rimbalzo +0,46s</span>', 900],
+    ['Ricostruzione percorso inverso....................... <span class="okk">OK</span>', 500],
+    ['Incrocio con rapporto UNITA-7........................ <span class="okk">OK</span>', 700],
+    ['', 400],
+    ['<span class="err">═══════════════════════════════════════════════</span>', 250],
+    ['<span class="err">  TRIANGOLAZIONE COMPLETATA</span>', 600],
+    ['<span class="err">═══════════════════════════════════════════════</span>', 500],
+    ['FINALE', 0], // segnaposto: mostra il riquadro finale
+  ];
+  const out = document.getElementById('out');
+  let idx = 0, t = null;
+
+  function step() {
+    if (idx >= RIGHE.length) return;
+    const [testo, ritardo, tipo] = RIGHE[idx]; idx++;
+    if (testo === 'FINALE') {
+      const div = document.createElement('div');
+      div.className = 'finale';
+      div.innerHTML = 'POSIZIONE RIFUGIO:<br>VIA DEI RIPETITORI 46 — GARAGE 09<br>' +
+        '<span style="font-size:15px; color:#ffd24d;">distanza: 4,6 km · tempo stimato: 12 min</span>';
+      out.appendChild(div);
+      document.getElementById('caret').style.display = 'none';
+      return;
+    }
+    const div = document.createElement('div');
+    if (tipo === 'p' && out.lastChild && out.lastChild.dataset.p === '1') {
+      out.lastChild.innerHTML = testo; out.lastChild.dataset.p = '1';
+      t = setTimeout(step, ritardo); return;
+    }
+    div.innerHTML = testo || '&nbsp;';
+    if (tipo === 'p') div.dataset.p = '1';
+    out.appendChild(div);
+    window.scrollTo(0, document.body.scrollHeight);
+    t = setTimeout(step, ritardo);
+  }
+  function start() {
+    clearTimeout(t); idx = 0; out.innerHTML = '';
+    document.getElementById('caret').style.display = 'inline-block';
+    t = setTimeout(step, 2000); // 2s per inquadrare
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() === 'r') start();
+  });
+  start();
+</script>
+</body>
+</html>

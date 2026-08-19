@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>TrovaQui — Ricerca</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; cursor:default; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#101418;
+    font-family:'Segoe UI', Arial, sans-serif; color:#e6e9ee; }
+  .browserbar { height:42px; background:#1b2129; display:flex; align-items:center;
+    gap:10px; padding:0 14px; border-bottom:1px solid #262e39; }
+  .dot3 { display:flex; gap:6px; }
+  .dot3 i { width:11px; height:11px; border-radius:50%; display:block; }
+  .urlbox { flex:1; background:#0d1116; border:1px solid #2a3441; border-radius:20px;
+    padding:7px 16px; font-size:13.5px; color:#9fb0c3; }
+  .urlbox b { color:#e6e9ee; font-weight:600; }
+  /* HOME RICERCA */
+  .fase { position:absolute; top:42px; left:0; right:0; bottom:0; display:none; }
+  .fase.attiva { display:block; }
+  .home-center { position:absolute; top:26%; left:50%; transform:translateX(-50%);
+    text-align:center; width:640px; max-width:90%; }
+  .logo-motore { font-size:56px; font-weight:900; letter-spacing:-1px; margin-bottom:30px; }
+  .logo-motore .t1 { color:#4f8cff; } .logo-motore .t2 { color:#ff5252; }
+  .logo-motore .t3 { color:#ffca28; } .logo-motore .t4 { color:#66bb6a; }
+  .searchbox { display:flex; align-items:center; gap:12px;
+    background:#1b2129; border:1px solid #2f3a48; border-radius:28px;
+    padding:14px 22px; font-size:19px; text-align:left;
+    box-shadow:0 4px 24px rgba(0,0,0,.4); }
+  .searchbox .lente { opacity:.55; font-size:17px; }
+  #query { min-height:24px; }
+  .caret { display:inline-block; width:2px; height:22px; background:#e6e9ee;
+    vertical-align:middle; animation:caret .8s steps(1) infinite; margin-left:1px; }
+  @keyframes caret { 50% { opacity:0; } }
+  .hint-enter { margin-top:22px; font-size:13px; color:#5d6b7c; opacity:0;
+    transition:opacity .4s; }
+  .hint-enter.on { opacity:1; }
+  /* RISULTATI */
+  .risultati { padding:26px 8% 0; max-width:900px; }
+  .ricerca-mini { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+  .logo-mini { font-size:24px; font-weight:900; }
+  .box-mini { flex:1; background:#1b2129; border:1px solid #2f3a48; border-radius:20px;
+    padding:9px 18px; font-size:15px; }
+  .nres { font-size:12.5px; color:#7b8a9c; margin:10px 0 18px; }
+  .ris { padding:14px 16px; border-radius:10px; margin-bottom:10px; }
+  .ris .url { font-size:12.5px; color:#8fa1b8; }
+  .ris .tit { font-size:19px; color:#8ab4f8; margin:3px 0; }
+  .ris .desc { font-size:14px; color:#bdc7d3; line-height:1.5; }
+  .ris.alert { background:rgba(179,18,31,.12); border:1px solid #b3121f;
+    animation:alertpulse 1.4s ease-in-out infinite; }
+  @keyframes alertpulse { 0%,100%{ box-shadow:0 0 0 rgba(179,18,31,0);}
+    50%{ box-shadow:0 0 26px rgba(179,18,31,.5);} }
+  .ris.alert .tit { color:#ff6b6b; font-weight:700; }
+  .live-tag { display:inline-block; background:#ff2233; color:#fff; font-size:11px;
+    font-weight:800; padding:2px 8px; border-radius:4px; margin-right:8px;
+    animation:blink .7s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:.2; } }
+  .hintR { position:fixed; left:12px; bottom:10px; font-size:11px; color:#31435f; }
+</style>
+</head>
+<body>
+  <div class="browserbar">
+    <div class="dot3"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+    <div class="urlbox" id="url">🔒 <b>trovaqui.it</b></div>
+  </div>
+
+  <!-- FASE 1: home con digitazione -->
+  <div class="fase attiva" id="fase1">
+    <div class="home-center">
+      <div class="logo-motore"><span class="t1">Trova</span><span class="t2">Q</span><span class="t3">u</span><span class="t4">i</span></div>
+      <div class="searchbox"><span class="lente">🔍</span><span id="query"></span><span class="caret"></span></div>
+      <div class="hint-enter" id="hintEnter">premi INVIO per cercare</div>
+    </div>
+  </div>
+
+  <!-- FASE 2: risultati -->
+  <div class="fase" id="fase2">
+    <div class="risultati">
+      <div class="ricerca-mini">
+        <div class="logo-mini"><span class="t1" style="color:#4f8cff">T</span><span style="color:#ff5252">Q</span></div>
+        <div class="box-mini">diretta tg46</div>
+      </div>
+      <div class="nres">Circa 46.600 risultati (0,46 secondi)</div>
+
+      <div class="ris alert">
+        <div class="url">streaming.tg46.it › diretta</div>
+        <div class="tit"><span class="live-tag">● LIVE</span>TG46 — DIRETTA STREAMING — TRASMISSIONE ANOMALA IN CORSO</div>
+        <div class="desc">⚠ Il canale sta trasmettendo contenuti non autorizzati. Un soggetto
+        non identificato ha preso il controllo del segnale. Migliaia di spettatori collegati. GUARDA ORA →</div>
+      </div>
+      <div class="ris">
+        <div class="url">notizie46.it › cronaca</div>
+        <div class="tit">Attacco informatico al TG46: "Mai visto niente del genere"</div>
+        <div class="desc">Gli esperti parlano di una cifratura di livello militare. Le autorità
+        invitano alla calma mentre proseguono le verifiche sul segnale pirata...</div>
+      </div>
+      <div class="ris">
+        <div class="url">forum.tvlocali.it › thread</div>
+        <div class="tit">Qualcun altro vede cose strane sul canale 46??</div>
+        <div class="desc">Stavo guardando il telegiornale e all'improvviso è apparso un tizio
+        mascherato... 468 risposte · Ultima: 2 minuti fa</div>
+      </div>
+      <div class="ris">
+        <div class="url">tg46.it › palinsesto</div>
+        <div class="tit">TG46 — Edizione speciale del compleanno | Sito ufficiale</div>
+        <div class="desc">Il telegiornale più atteso dell'anno. In onda l'edizione speciale...</div>
+      </div>
+    </div>
+  </div>
+  <div class="hintR">R = riparti · INVIO = risultati</div>
+
+<script>
+  const TESTO = 'diretta tg46';
+  const q = document.getElementById('query');
+  const hint = document.getElementById('hintEnter');
+  let i = 0, typing = null, fase = 1;
+
+  function type() {
+    if (i <= TESTO.length) {
+      q.textContent = TESTO.slice(0, i); i++;
+      typing = setTimeout(type, 140 + Math.random()*160); // ritmo umano
+    } else { hint.classList.add('on'); }
+  }
+  function start() {
+    clearTimeout(typing); i = 0; fase = 1;
+    q.textContent = ''; hint.classList.remove('on');
+    document.getElementById('fase1').classList.add('attiva');
+    document.getElementById('fase2').classList.remove('attiva');
+    document.getElementById('url').innerHTML = '🔒 <b>trovaqui.it</b>';
+    typing = setTimeout(type, 2500); // 2,5s per inquadrare prima che "digiti"
+  }
+  // Dentro il browser unico (browser46): nascondi la barra doppia
+  if (window.self !== window.top) {
+    document.querySelector('.browserbar').style.display = 'none';
+    document.querySelectorAll('.fase').forEach(f => f.style.top = '0');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() === 'r') { start(); return; }
+    if (e.key === 'Enter') {
+      if (fase === 1 && i > TESTO.length) {
+        fase = 2;
+        document.getElementById('fase1').classList.remove('attiva');
+        document.getElementById('fase2').classList.add('attiva');
+        document.getElementById('url').innerHTML = '🔒 <b>trovaqui.it</b>/cerca?q=diretta+tg46';
+      } else if (fase === 2) {
+        window.location = '03_diretta.html'; // clic sul primo risultato
+      }
+    }
+  });
+  start();
+</script>
+</body>
+</html>

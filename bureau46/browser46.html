@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Browser — Bureau 46</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden;
+    font-family:'Segoe UI', Arial, sans-serif; background:#1b2129; }
+  /* ===== barra schede stile Chrome ===== */
+  .tabstrip { height:40px; background:#14181e; display:flex; align-items:flex-end;
+    padding:6px 8px 0; gap:2px; user-select:none; }
+  .tab { display:flex; align-items:center; gap:8px; max-width:220px; min-width:110px;
+    padding:7px 12px; border-radius:9px 9px 0 0; background:#1e242c;
+    color:#9aa7b5; font-size:12.5px; cursor:pointer; white-space:nowrap;
+    overflow:hidden; border:1px solid transparent; border-bottom:none; }
+  .tab:hover { background:#252c36; }
+  .tab.attiva { background:#2b333e; color:#e9eef4; }
+  .tab .fav { width:10px; height:10px; border-radius:50%; flex:none; }
+  .tab .tit { overflow:hidden; text-overflow:ellipsis; }
+  .tab .x { margin-left:auto; opacity:.45; font-size:13px; padding:0 2px; }
+  .tab .x:hover { opacity:1; }
+  .newtab { width:30px; height:30px; margin:0 0 3px 6px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; color:#9aa7b5;
+    font-size:19px; cursor:pointer; flex:none; }
+  .newtab:hover { background:#252c36; }
+  /* ===== barra indirizzo ===== */
+  .navbar { height:44px; background:#2b333e; display:flex; align-items:center;
+    gap:10px; padding:0 12px; border-bottom:1px solid #0d1116; }
+  .navbtn { width:30px; height:30px; border-radius:50%; display:flex;
+    align-items:center; justify-content:center; color:#aeb9c6; font-size:16px;
+    cursor:pointer; flex:none; }
+  .navbtn:hover { background:#3a4450; }
+  .urlbar { flex:1; background:#1e242c; border-radius:18px; padding:8px 16px;
+    font-size:13.5px; color:#c6d0da; display:flex; align-items:center; gap:8px; }
+  .urlbar .lock { font-size:12px; opacity:.8; }
+  .urlbar b { color:#e9eef4; font-weight:600; }
+  .stella { color:#aeb9c6; }
+  /* ===== contenuto ===== */
+  .contenuto { position:absolute; top:84px; left:0; right:0; bottom:0; background:#0a1220; }
+  iframe { width:100%; height:100%; border:0; display:block; }
+</style>
+</head>
+<body>
+  <div class="tabstrip" id="tabstrip"></div>
+  <div class="navbar">
+    <div class="navbtn" onclick="indietro()">←</div>
+    <div class="navbtn">→</div>
+    <div class="navbtn" onclick="ricarica()">⟳</div>
+    <div class="urlbar"><span class="lock">🔒</span><span id="url"></span><span class="stella" style="margin-left:auto">☆</span></div>
+    <div class="navbtn">⋮</div>
+  </div>
+  <div class="contenuto"><iframe id="frame" src=""></iframe></div>
+
+<script>
+  // ===== le schede aperte =====
+  const SCHEDE = [
+    { tit:'Bureau 46 — Postazione',  fav:'#e5a50a', file:'01_notifica.html',  url:'<b>intranet.bureau46.it</b>/postazione' },
+    { tit:'TrovaQui',                fav:'#4f8cff', file:'02_ricerca.html',   url:'<b>trovaqui.it</b>' },
+    { tit:'TG46 — DIRETTA ⚠',       fav:'#ff2233', file:'03_diretta.html',   url:'<b>streaming.tg46.it</b>/diretta' },
+    { tit:'Rapporto Unità 7',        fav:'#3ddc84', file:'04_report.html',    url:'<b>intranet.bureau46.it</b>/rapporti/unita-7' },
+    { tit:'Terminale operativo',     fav:'#2eff7b', file:'05_terminale.html', url:'bureau46://<b>terminale</b>' },
+    { tit:'Archivio segnaletico',    fav:'#b3121f', file:'06_identikit.html', url:'<b>intranet.bureau46.it</b>/ricercati/chronos' },
+  ];
+  let attiva = 0;
+  const strip = document.getElementById('tabstrip');
+  const frame = document.getElementById('frame');
+  const urlEl = document.getElementById('url');
+
+  function render() {
+    strip.innerHTML = '';
+    SCHEDE.forEach((s, i) => {
+      const t = document.createElement('div');
+      t.className = 'tab' + (i === attiva ? ' attiva' : '');
+      t.innerHTML = '<span class="fav" style="background:' + s.fav + '"></span>' +
+                    '<span class="tit">' + s.tit + '</span><span class="x">✕</span>';
+      t.onclick = () => apri(i);
+      strip.appendChild(t);
+    });
+    const piu = document.createElement('div');
+    piu.className = 'newtab'; piu.textContent = '+';
+    strip.appendChild(piu);
+  }
+  function apri(i) {
+    attiva = i;
+    frame.src = SCHEDE[i].file;
+    urlEl.innerHTML = SCHEDE[i].url;
+    render();
+    setTimeout(() => frame.contentWindow && frame.focus(), 150);
+  }
+  function ricarica() { frame.src = frame.src; }
+  function indietro() { /* decorativo */ }
+
+  // Scorciatoie: Ctrl+1..6 cambia scheda (comodo sul set)
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key >= '1' && e.key <= '6') {
+      e.preventDefault(); apri(Number(e.key) - 1);
+    }
+  });
+
+  apri(0);
+</script>
+</body>
+</html>

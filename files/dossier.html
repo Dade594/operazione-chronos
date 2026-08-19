@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Dossier TOP SECRET — Bureau 46</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Courier New', monospace; background:#ddd; color:#111; }
+  .hint { text-align:center; padding:12px; font-family:'Segoe UI',Arial,sans-serif; color:#555; }
+  @media print { .hint { display:none; } body { background:#fff; } }
+  .page {
+    width:210mm; min-height:290mm; margin:8px auto; background:#fdfcf7;
+    padding:18mm 20mm; position:relative; box-shadow:0 2px 10px rgba(0,0,0,.2);
+    page-break-after: always; overflow:hidden;
+  }
+  .stamp {
+    position:absolute; border:2mm solid #b3121f; color:#b3121f;
+    font-weight:900; padding:2mm 6mm; font-size:9mm; letter-spacing:2mm;
+    transform:rotate(-12deg); opacity:.85; font-family:Arial, sans-serif;
+  }
+  .header { border-bottom:1mm solid #111; padding-bottom:4mm; margin-bottom:8mm;
+    display:flex; justify-content:space-between; align-items:flex-end; }
+  .header .logo { font-family:Arial,sans-serif; font-weight:900; font-size:8mm; }
+  .header .logo span { color:#b3121f; }
+  .header .meta { text-align:right; font-size:3.2mm; line-height:1.5; }
+  h1 { font-family:Arial,sans-serif; font-size:7mm; margin-bottom:6mm; letter-spacing:1mm; }
+  h2 { font-family:Arial,sans-serif; font-size:4.5mm; margin:7mm 0 3mm; border-left:2mm solid #b3121f; padding-left:3mm; }
+  p, li { font-size:3.6mm; line-height:1.7; }
+  table { width:100%; border-collapse:collapse; margin:4mm 0; font-size:3.4mm; }
+  th, td { border:0.3mm solid #444; padding:2mm 3mm; text-align:left; }
+  th { background:#eae7dc; font-family:Arial,sans-serif; }
+  .redact { background:#111; color:#111; padding:0 8mm; }
+  .foto-box { width:45mm; height:55mm; border:0.5mm solid #333; background:#e8e5da;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:3.2mm; color:#666; float:right; margin:0 0 4mm 6mm; }
+  .footer { position:absolute; bottom:10mm; left:20mm; right:20mm;
+    border-top:0.3mm solid #999; padding-top:2mm; font-size:2.8mm; color:#666;
+    display:flex; justify-content:space-between; }
+  .firma { margin-top:10mm; font-size:3.6mm; }
+  .mappa { border:0.4mm solid #333; height:110mm; position:relative; background:
+    repeating-linear-gradient(0deg,#f4f1e8,#f4f1e8 9mm,#e6e2d4 9mm,#e6e2d4 9.4mm),
+    repeating-linear-gradient(90deg,#f4f1e8,#f4f1e8 9mm,#e6e2d4 9mm,#e6e2d4 9.4mm); }
+  .punto { position:absolute; width:6mm; height:6mm; border-radius:50%;
+    border:1mm solid #b3121f; transform:translate(-50%,-50%); }
+  .punto::after { content:attr(data-n); position:absolute; top:-6mm; left:6mm;
+    font-size:3mm; font-weight:bold; color:#b3121f; white-space:nowrap; }
+  .target { position:absolute; width:12mm; height:12mm; border:1mm dashed #b3121f;
+    transform:translate(-50%,-50%) rotate(45deg); }
+</style>
+</head>
+<body>
+<p class="hint">🖨️ Ctrl+P → "Grafica di sfondo" attiva → stampa (3 fogli). Piegali leggermente e sgualciscili un po': i documenti veri non sono mai perfetti.</p>
+
+<!-- PAGINA 1 — COPERTINA -->
+<div class="page">
+  <div class="stamp" style="top:60mm; right:15mm;">TOP SECRET</div>
+  <div class="header">
+    <div class="logo">BUREAU <span>46</span></div>
+    <div class="meta">DIVISIONE CRIMINI INFORMATICI<br>PROT. N. 46/1978-K</div>
+  </div>
+  <div style="margin-top:50mm; text-align:center;">
+    <h1 style="font-size:11mm;">FASCICOLO OPERATIVO</h1>
+    <h1 style="font-size:15mm; color:#b3121f;">«OPERAZIONE CHRONOS»</h1>
+    <p style="margin-top:15mm; font-size:4.2mm;">OGGETTO: FURTO ARCHIVIO RICORDI DI FAMIGLIA<br>
+    ATTACCO INFORMATICO AL CANALE TG46</p>
+    <p style="margin-top:20mm; font-size:4mm; font-weight:bold;">
+    LIVELLO DI RISERVATEZZA: MASSIMO<br>
+    DA CONSEGNARE ESCLUSIVAMENTE A: AGENTE FALCO · AGENTE VOLPE</p>
+    <p style="margin-top:15mm; color:#b3121f; font-weight:bold; font-size:3.6mm;">
+    ⚠ LA DIVULGAZIONE NON AUTORIZZATA È PUNITA CON<br>L'ESCLUSIONE DALLA TORTA DI COMPLEANNO</p>
+  </div>
+  <div class="footer"><span>BUREAU 46 — USO INTERNO</span><span>PAG. 1 DI 3</span></div>
+</div>
+
+<!-- PAGINA 2 — SCHEDA RICERCATO -->
+<div class="page">
+  <div class="stamp" style="top:40mm; left:15mm;">RICERCATO</div>
+  <div class="header">
+    <div class="logo">BUREAU <span>46</span></div>
+    <div class="meta">SCHEDA SOGGETTO<br>PROT. N. 46/1978-K/2</div>
+  </div>
+  <h1>SCHEDA SOGGETTO — «CHRONOS»</h1>
+  <div class="foto-box">UNICO FOTOGRAMMA NOTO<br>(dall'attacco al TG46)<br><br>[soggetto mascherato]</div>
+  <h2>GENERALITÀ</h2>
+  <table>
+    <tr><th>Alias</th><td>CHRONOS</td></tr>
+    <tr><th>Identità reale</th><td><span class="redact">xxxxxxxxxxxx</span> (ignota)</td></tr>
+    <tr><th>Età apparente</th><td>Senza tempo</td></tr>
+    <tr><th>Segni particolari</th><td>Maschera bianca. Non appare mai due volte nello stesso luogo.</td></tr>
+    <tr><th>Pericolosità</th><td>ESTREMA — specializzato in furto di ricordi</td></tr>
+  </table>
+  <h2>MODUS OPERANDI</h2>
+  <p>Il soggetto colpisce gli archivi non custoditi. Agisce lentamente,
+  giorno dopo giorno, senza farsi notare. Le vittime si accorgono del furto
+  solo quando cercano un ricordo... e non lo trovano più.</p>
+  <h2>PRECEDENTI NOTI</h2>
+  <ul style="margin-left:8mm;">
+    <li>Sottrazione del primo giorno di scuola (data ignota)</li>
+    <li>Cancellazione parziale delle vacanze <span class="redact">xxxx</span></li>
+    <li>Furto aggravato di compleanni (serialità accertata: ogni anno)</li>
+  </ul>
+  <h2>AVVERTENZE OPERATIVE</h2>
+  <p>NON tentare la cattura senza supporto. Il soggetto non teme le manette:
+  teme soltanto <b>gli archivi ben custoditi</b>.</p>
+  <div class="footer"><span>BUREAU 46 — USO INTERNO</span><span>PAG. 2 DI 3</span></div>
+</div>
+
+<!-- PAGINA 3 — ANALISI SEGNALE + MAPPA -->
+<div class="page">
+  <div class="stamp" style="top:30mm; right:12mm; font-size:6mm;">RISERVATO</div>
+  <div class="header">
+    <div class="logo">BUREAU <span>46</span></div>
+    <div class="meta">RAPPORTO UNITÀ 7 — ANALISI SEGNALE<br>PROT. N. 46/1978-K/3</div>
+  </div>
+  <h1>TRACCIAMENTO DEL SEGNALE</h1>
+  <h2>RILEVAZIONI</h2>
+  <table>
+    <tr><th>Ora</th><th>Ripetitore</th><th>Settore</th><th>Esito</th></tr>
+    <tr><td>23:46</td><td>TORRE-01</td><td>Nord</td><td>Segnale agganciato</td></tr>
+    <tr><td>23:52</td><td>TORRE-04</td><td>Est</td><td>Rimbalzo rilevato</td></tr>
+    <tr><td>00:07</td><td>TORRE-09</td><td>Sud-Est</td><td>Rimbalzo rilevato</td></tr>
+    <tr><td>00:18</td><td>TORRE-12</td><td>Ovest</td><td>Segnale mascherato</td></tr>
+    <tr><td>00:31</td><td>TORRE-02</td><td>Centro</td><td>Rimbalzo rilevato</td></tr>
+    <tr><td>00:46</td><td>???</td><td>Zona industriale</td><td><b style="color:#b3121f">SORGENTE PROBABILE</b></td></tr>
+  </table>
+  <h2>MAPPA DI TRIANGOLAZIONE</h2>
+  <div class="mappa">
+    <div class="punto" data-n="TORRE-01" style="top:15%; left:30%;"></div>
+    <div class="punto" data-n="TORRE-04" style="top:30%; left:75%;"></div>
+    <div class="punto" data-n="TORRE-09" style="top:70%; left:80%;"></div>
+    <div class="punto" data-n="TORRE-12" style="top:60%; left:15%;"></div>
+    <div class="punto" data-n="TORRE-02" style="top:40%; left:50%;"></div>
+    <div class="target" style="top:78%; left:42%;"></div>
+    <div style="position:absolute; top:84%; left:42%; transform:translateX(-50%);
+      color:#b3121f; font-weight:bold; font-size:3.4mm;">ZONA SOSPETTA — GARAGE</div>
+  </div>
+  <h2>CONCLUSIONI</h2>
+  <p>Il segnale rimbalza su sei ripetitori: soggetto altamente qualificato.
+  Sorgente stimata: <b>zona industriale, settore garage — Via dei Ripetitori 46</b>.
+  Si raccomanda appostamento notturno con osservazione a distanza.</p>
+  <div class="firma">Il Responsabile Unità 7<br><br>_______________________<br>
+  (firma illeggibile per protocollo)</div>
+  <div class="footer"><span>BUREAU 46 — USO INTERNO</span><span>PAG. 3 DI 3</span></div>
+</div>
+
+</body>
+</html>

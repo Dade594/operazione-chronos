@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Bureau 46 — Archivio Segnaletico</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; background:#0a1220;
+    font-family:'Segoe UI', Arial, sans-serif; color:#cfd8e3; }
+  body { overflow-y:auto; }
+  .topbar { position:sticky; top:0; z-index:5; height:52px; background:#091320;
+    border-bottom:2px solid #b3121f; display:flex; align-items:center;
+    justify-content:space-between; padding:0 22px; }
+  .topbar .logo { font-weight:900; font-size:19px; color:#fff; }
+  .topbar .logo span { color:#e5a50a; }
+  .wrap { max-width:820px; margin:0 auto; padding:30px 20px 60px; }
+  .poster { background:#101b2e; border:2px solid #b3121f; border-radius:10px;
+    overflow:hidden; box-shadow:0 0 50px rgba(179,18,31,.25); }
+  .banner { background:#b3121f; color:#fff; text-align:center; font-weight:900;
+    font-size:34px; letter-spacing:14px; padding:14px; }
+  .corpo { display:flex; gap:28px; padding:28px; flex-wrap:wrap; }
+  /* ritratto disegnato in CSS */
+  .ritratto { width:260px; height:320px; background:#0b1424; border:1px solid #24385a;
+    position:relative; flex:none; margin:0 auto; overflow:hidden; }
+  .righello { position:absolute; left:0; right:0; height:100%;
+    background:repeating-linear-gradient(0deg, transparent 0 39px, #16263f 39px 40px); }
+  .cappuccio { position:absolute; top:34px; left:50%; transform:translateX(-50%);
+    width:190px; height:250px; background:#05080d;
+    border-radius:95px 95px 24px 24px; }
+  .maschera { position:absolute; top:74px; left:50%; transform:translateX(-50%);
+    width:118px; height:150px; background:#e8e8e8;
+    border-radius:60px 60px 52px 52px; box-shadow:inset 0 -14px 24px rgba(0,0,0,.25); }
+  .occhio { position:absolute; top:56px; width:26px; height:14px; background:#05080d;
+    border-radius:50%; }
+  .occhio.sx { left:22px; transform:rotate(8deg); }
+  .occhio.dx { right:22px; transform:rotate(-8deg); }
+  .bocca { position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    width:44px; height:5px; background:#05080d; border-radius:3px; }
+  .flash { position:absolute; inset:0;
+    background:radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.10), transparent 60%); }
+  .tag { position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+    background:#05080d; color:#e8e8e8; font-family:monospace; font-size:12px;
+    padding:3px 12px; letter-spacing:2px; }
+  /* dati */
+  .dati { flex:1; min-width:280px; }
+  .nome { font-size:42px; font-weight:900; color:#fff; letter-spacing:3px; }
+  .alias { color:#8fa1b8; font-size:14px; margin-bottom:18px; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  th, td { border:1px solid #24385a; padding:9px 12px; text-align:left; }
+  th { background:#0d1726; color:#9fb0c3; font-weight:600; width:42%; }
+  .rosso { color:#ff6b6b; font-weight:800; }
+  .avviso { margin:0 28px 28px; background:rgba(179,18,31,.12); border:1px solid #b3121f;
+    border-radius:8px; padding:16px 20px; font-size:15px; line-height:1.65; }
+  .avviso b { color:#ff6b6b; }
+  .numero { text-align:center; padding:0 28px 30px; }
+  .numero .n { font-size:34px; font-weight:900; color:#e5a50a; letter-spacing:5px; }
+  .numero .l { font-size:12.5px; color:#8fa1b8; letter-spacing:2px; }
+  .btn-stampa { display:block; width:max-content; margin:0 auto 34px; background:#e5a50a;
+    color:#14213d; font-weight:800; padding:12px 28px; border-radius:8px;
+    font-size:15px; cursor:pointer; }
+  .btn-stampa:hover { filter:brightness(1.15); }
+  @media print {
+    body { background:#fff; color:#111; }
+    .topbar, .btn-stampa { display:none; }
+    .poster { border-color:#b3121f; background:#fff; box-shadow:none; }
+    .dati .nome { color:#111; }
+    th { background:#eee; color:#333; } th, td { border-color:#888; }
+    .avviso { background:#fff; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo">BUREAU <span>46</span> · ARCHIVIO SEGNALETICO</div>
+    <div style="font-size:12.5px; color:#8fa1b8;">Fascicolo 46/1978-K · aggiornato oggi</div>
+  </div>
+  <div class="wrap">
+    <div class="poster">
+      <div class="banner">RICERCATO</div>
+      <div class="corpo">
+        <div class="ritratto">
+          <div class="righello"></div>
+          <div class="cappuccio"></div>
+          <div class="maschera">
+            <div class="occhio sx"></div>
+            <div class="occhio dx"></div>
+            <div class="bocca"></div>
+          </div>
+          <div class="flash"></div>
+          <div class="tag">B46-0046</div>
+        </div>
+        <div class="dati">
+          <div class="nome">«CHRONOS»</div>
+          <div class="alias">identità reale: sconosciuta</div>
+          <table>
+            <tr><th>Reato</th><td>Furto aggravato di ricordi di famiglia</td></tr>
+            <tr><th>Ultimo avvistamento</th><td>Diretta pirata sul canale TG46</td></tr>
+            <tr><th>Segni particolari</th><td>Maschera bianca, felpa nera con cappuccio</td></tr>
+            <tr><th>Pericolosità</th><td class="rosso">ESTREMA</td></tr>
+            <tr><th>Stato</th><td class="rosso">A PIEDE LIBERO</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="avviso">
+        ⚠ <b>NON avvicinare il soggetto.</b> Agisce di notte e non lascia tracce:
+        soltanto ricordi mancanti. In caso di avvistamento, mettere al sicuro
+        l'album di famiglia e contattare immediatamente il Bureau 46.
+      </div>
+      <div class="numero">
+        <div class="n">☎ 46-46-46</div>
+        <div class="l">NUMERO VERDE — ATTIVO GIORNO E NOTTE</div>
+      </div>
+      <div class="btn-stampa" onclick="window.print()">🖨 STAMPA VOLANTINO</div>
+    </div>
+  </div>
+</body>
+</html>
