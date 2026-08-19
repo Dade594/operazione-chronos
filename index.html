@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operazione Chronos — La Rassegna</title>
+<style>
+  :root { --nero:#0b0d12; --nero2:#14171f; --linea:#242833; --giallo:#e5a50a;
+    --giallo-chiaro:#f4c430; --rosso:#b3121f; --testo:#e8e6df; --soft:#9a978c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Segoe UI', system-ui, Arial, sans-serif; background:var(--nero);
+    color:var(--testo); line-height:1.65; }
+
+  /* ===== hero ===== */
+  .hero { min-height:62vh; display:flex; flex-direction:column; justify-content:center;
+    align-items:center; text-align:center; padding:70px 22px 50px; position:relative;
+    border-bottom:3px solid var(--giallo); overflow:hidden; }
+  .hero::before { content:''; position:absolute; inset:0; opacity:.05;
+    background:repeating-linear-gradient(-45deg, var(--giallo) 0 22px, transparent 22px 64px); }
+  .bur { position:relative; font-size:13px; letter-spacing:6px; color:var(--giallo);
+    font-weight:800; margin-bottom:16px; }
+  .hero h1 { position:relative; font-weight:900; line-height:1.05;
+    font-size:clamp(38px, 9vw, 84px); color:#fff; }
+  .hero h1 span { color:var(--giallo); }
+  .timbro { position:relative; display:inline-block; margin-top:22px; padding:6px 20px;
+    border:3px solid var(--rosso); color:var(--rosso); font-weight:900; font-size:15px;
+    letter-spacing:5px; transform:rotate(-3deg); }
+  .hero .sub { position:relative; margin-top:20px; color:var(--soft); max-width:520px;
+    font-size:15.5px; }
+
+  .nav { position:sticky; top:0; z-index:10; display:flex; gap:8px; overflow-x:auto;
+    padding:12px 14px; background:rgba(11,13,18,.95); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--linea); }
+  .nav a { flex:none; padding:8px 16px; border-radius:4px; font-size:13px; font-weight:700;
+    letter-spacing:1px; color:var(--soft); text-decoration:none; border:1px solid var(--linea); }
+  .nav a:hover { color:var(--giallo); border-color:var(--giallo); }
+
+  .sez { max-width:1000px; margin:0 auto; padding:64px 18px 12px; }
+  .etichetta { font-size:12px; letter-spacing:4px; color:var(--giallo); font-weight:800; }
+  h2 { font-size:clamp(26px,5vw,38px); font-weight:900; color:#fff; margin:6px 0 8px; }
+  .desc { color:var(--soft); font-size:15px; max-width:640px; margin-bottom:28px; }
+  .desc b { color:var(--testo); }
+
+  /* ===== card bureau ===== */
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+  .card { background:var(--nero2); border:1px solid var(--linea); border-radius:10px;
+    padding:20px; text-decoration:none; color:var(--testo); display:block;
+    transition:border-color .15s, transform .15s; }
+  .card:hover { border-color:var(--giallo); transform:translateY(-2px); }
+  .card .ic { font-size:30px; margin-bottom:10px; }
+  .card .t { font-weight:800; color:#fff; margin-bottom:4px; }
+  .card .d { font-size:13.5px; color:var(--soft); }
+  .card.grande { grid-column:1/-1; border-color:var(--giallo);
+    background:linear-gradient(135deg, #1c1607, var(--nero2)); }
+  .card.grande .t { color:var(--giallo-chiaro); font-size:19px; }
+
+  /* ===== gallerie ===== */
+  .galleria { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; }
+  .foto { position:relative; border:1px solid var(--linea); border-radius:8px;
+    overflow:hidden; background:var(--nero2); display:block; }
+  .foto img { width:100%; display:block; aspect-ratio:3/4; object-fit:cover;
+    transition:transform .2s; }
+  .foto:hover img { transform:scale(1.03); }
+  .foto .dida { position:absolute; left:0; right:0; bottom:0; padding:26px 12px 10px;
+    font-size:12.5px; color:#fff; font-weight:600;
+    background:linear-gradient(180deg, transparent, rgba(0,0,0,.85)); }
+  .foto .num { position:absolute; top:8px; left:8px; background:var(--giallo);
+    color:var(--nero); font-weight:900; font-size:12px; padding:2px 9px; border-radius:3px; }
+  .galleria.larga .foto img { aspect-ratio:4/3; }
+
+  .footer { text-align:center; padding:70px 20px 50px; color:var(--soft); font-size:13px; }
+  .footer .riga { color:var(--giallo); font-weight:900; letter-spacing:4px;
+    font-size:15px; margin-bottom:8px; }
+
+  /* lightbox semplice */
+  .lb { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.94); display:none;
+    align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
+  .lb.on { display:flex; }
+  .lb img { max-width:100%; max-height:100%; border-radius:6px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="bur">BUREAU 46 · ARCHIVIO DELLA PRODUZIONE</div>
+  <h1>OPERAZIONE<br><span>CHRONOS</span></h1>
+  <div class="timbro">LA RASSEGNA</div>
+  <div class="sub">Tutto il materiale dell'operazione: il sito del Bureau, il copione
+  stampato, i documenti riservati e gli oggetti di scena. Declassificato per voi.</div>
+</div>
+
+<div class="nav">
+  <a href="#bureau">🖥 SITO BUREAU 46</a>
+  <a href="#copione">📄 COPIONE</a>
+  <a href="#files">📁 FILES VARI</a>
+  <a href="#props">🎭 PROP</a>
+</div>
+
+<!-- ============ BUREAU 46 ============ -->
+<div class="sez" id="bureau">
+  <div class="etichetta">SEZIONE 01</div>
+  <h2>Il sito del Bureau 46</h2>
+  <div class="desc">Le schermate <b>costruite su misura per il film</b> e filmate dal vivo:
+  il desktop dell'agente, il motore di ricerca, la diretta hackerata con la chat impazzita,
+  il rapporto, il terminale di triangolazione e l'archivio segnaletico.
+  <b>Tutte funzionanti</b>: aprile e provale (al meglio su schermo grande).</div>
+  <div class="cards">
+    <a class="card grande" href="bureau46/browser46.html">
+      <div class="ic">🌐</div>
+      <div class="t">Il Browser del Bureau — tutte le schede in una volta</div>
+      <div class="d">Il finto browser usato sul set: 6 schede cliccabili, Ctrl+1…6 per saltare tra le pagine, R per far ripartire le animazioni.</div>
+    </a>
+    <a class="card" href="bureau46/01_notifica.html"><div class="ic">⚠️</div>
+      <div class="t">Postazione operativa</div><div class="d">Il desktop del Bureau: la segnalazione prioritaria arriva dopo 4 secondi.</div></a>
+    <a class="card" href="bureau46/02_ricerca.html"><div class="ic">🔍</div>
+      <div class="t">TrovaQui</div><div class="d">Il motore di ricerca che digita da solo. INVIO per i risultati.</div></a>
+    <a class="card" href="bureau46/03_diretta.html"><div class="ic">📡</div>
+      <div class="t">La diretta hackerata</div><div class="d">SEGNALE INTERCETTATO: statica, spettatori che salgono, chat in tilt.</div></a>
+    <a class="card" href="bureau46/04_report.html"><div class="ic">📊</div>
+      <div class="t">Rapporto Unità 7</div><div class="d">L'analisi del segnale con la mappa di triangolazione. Il bottone stampa... stampa.</div></a>
+    <a class="card" href="bureau46/05_terminale.html"><div class="ic">💻</div>
+      <div class="t">Terminale operativo</div><div class="d">La triangolazione che scrive da sola fino alla posizione del rifugio.</div></a>
+    <a class="card" href="bureau46/06_identikit.html"><div class="ic">🚨</div>
+      <div class="t">Archivio segnaletico</div><div class="d">Il volantino RICERCATO di Chronos, con identikit e numero verde 46-46-46.</div></a>
+  </div>
+</div>
+
+<!-- ============ COPIONE ============ -->
+<div class="sez" id="copione">
+  <div class="etichetta">SEZIONE 02</div>
+  <h2>Il copione</h2>
+  <div class="desc">La sceneggiatura di <b>«Operazione Chronos»</b> stampata e usata sul set:
+  26 scene in 2 episodi, il piano di produzione e il foglio riprese dell'inseguimento
+  (con tanto di appunti a penna). Tocca una pagina per ingrandirla.</div>
+  <div class="galleria">
+    <a class="foto" href="img/copione/pagina1.jpg"><span class="num">PAG. 1</span><img src="img/copione/pagina1.jpg" loading="lazy" alt="Copione pagina 1"><span class="dida">Episodio 1 — Il Furto: le prime scene</span></a>
+    <a class="foto" href="img/copione/pagina2.jpg"><span class="num">PAG. 2</span><img src="img/copione/pagina2.jpg" loading="lazy" alt="Copione pagina 2"><span class="dida">La notte al PC e la preparazione</span></a>
+    <a class="foto" href="img/copione/pagina3.jpg"><span class="num">PAG. 3</span><img src="img/copione/pagina3.jpg" loading="lazy" alt="Copione pagina 3"><span class="dida">Il briefing al parco e l'appostamento</span></a>
+    <a class="foto" href="img/copione/pagina4.jpg"><span class="num">PAG. 4</span><img src="img/copione/pagina4.jpg" loading="lazy" alt="Copione pagina 4"><span class="dida">Episodio 2 — Il Custode: blitz e finale</span></a>
+    <a class="foto" href="img/copione/pagina5.jpg"><span class="num">PAG. 5</span><img src="img/copione/pagina5.jpg" loading="lazy" alt="Copione pagina 5"><span class="dida">Piano di produzione: i 3 giorni di riprese</span></a>
+    <a class="foto" href="img/copione/pagina6.jpg"><span class="num">PAG. 6</span><img src="img/copione/pagina6.jpg" loading="lazy" alt="Copione pagina 6"><span class="dida">Foglio riprese auto: il dizionario dei movimenti</span></a>
+    <a class="foto" href="img/copione/pagina7.jpg"><span class="num">PAG. 7</span><img src="img/copione/pagina7.jpg" loading="lazy" alt="Copione pagina 7"><span class="dida">L'inseguimento, shot per shot</span></a>
+    <a class="foto" href="img/copione/pagina8.jpg"><span class="num">PAG. 8</span><img src="img/copione/pagina8.jpg" loading="lazy" alt="Copione pagina 8"><span class="dida">Trucchi da set e checklist finale</span></a>
+  </div>
+</div>
+
+<!-- ============ FILES VARI ============ -->
+<div class="sez" id="files">
+  <div class="etichetta">SEZIONE 03</div>
+  <h2>Files vari</h2>
+  <div class="desc">Il <b>fascicolo TOP SECRET</b> fotografato com'era sul set — stampato,
+  timbrato e infilato nella busta gialla — più i documenti originali da stampare a casa.</div>
+  <div class="galleria larga">
+    <a class="foto" href="img/busta/busta1.jpg"><img src="img/busta/busta1.jpg" loading="lazy" alt="Fascicolo operativo"><span class="dida">Fascicolo operativo «Operazione Chronos» — copertina TOP SECRET</span></a>
+    <a class="foto" href="img/busta/busta2.jpg"><img src="img/busta/busta2.jpg" loading="lazy" alt="Scheda soggetto"><span class="dida">Scheda soggetto: CHRONOS — RICERCATO</span></a>
+    <a class="foto" href="img/busta/busta3.jpg"><img src="img/busta/busta3.jpg" loading="lazy" alt="Tracciamento del segnale"><span class="dida">Tracciamento del segnale — mappa di triangolazione</span></a>
+    <a class="foto" href="img/busta/busta4.jpg"><img src="img/busta/busta4.jpg" loading="lazy" alt="La busta"><span class="dida">Il passaggio della busta — direttamente dal set</span></a>
+  </div>
+  <div class="cards" style="margin-top:16px;">
+    <a class="card" href="files/dossier.html"><div class="ic">🗂</div>
+      <div class="t">Dossier TOP SECRET (originale)</div><div class="d">Le 3 pagine del fascicolo, pronte da stampare: Ctrl+P e via.</div></a>
+    <a class="card" href="files/badge.html"><div class="ic">🪪</div>
+      <div class="t">Badge del Bureau 46 (originali)</div><div class="d">I tesserini di Agente Falco e Agente Volpe da stampare e ritagliare.</div></a>
+  </div>
+</div>
+
+<!-- ============ PROPS ============ -->
+<div class="sez" id="props">
+  <div class="etichetta">SEZIONE 04</div>
+  <h2>Prop</h2>
+  <div class="desc">Gli oggetti di scena dell'operazione: <b>attrezzatura ufficiale del
+  Bureau 46</b> (più o meno).</div>
+  <div class="galleria larga">
+    <a class="foto" href="img/props/prop1.jpg"><img src="img/props/prop1.jpg" loading="lazy" alt="Walkie-talkie"><span class="dida">I walkie-talkie — «Unità 7, qui Centrale.» La statica è stata aggiunta dopo: funzionavano benissimo</span></a>
+    <a class="foto" href="img/props/prop2.jpg"><img src="img/props/prop2.jpg" loading="lazy" alt="Binocolo"><span class="dida">Il binocolo dell'appostamento — strumento ufficiale, insieme al sacchetto di patatine</span></a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="riga">BUREAU 46</div>
+  Operazione Chronos · La Rassegna · 2026<br>
+  Nessun ricordo è stato maltrattato durante le riprese.
+</div>
+
+<div class="lb" id="lb"><img id="lbimg" alt=""></div>
+<script>
+  // lightbox: le foto si aprono in overlay invece che in un'altra pagina
+  const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+  document.querySelectorAll('a.foto').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      lbimg.src = a.getAttribute('href');
+      lb.classList.add('on');
+    });
+  });
+  lb.onclick = () => lb.classList.remove('on');
+</script>
+</body>
+</html>
